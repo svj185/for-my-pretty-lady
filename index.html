@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You Alejandra</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:#ffd6e7;
+    font-family:Arial, sans-serif;
+    position:relative;
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.main-text{
+    margin-top:20px;
+    text-align:center;
+    color:#d6002f;
+    font-size:clamp(3rem,8vw,7rem);
+    font-weight:900;
+    text-transform:uppercase;
+    text-shadow:
+        0 0 10px rgba(255,255,255,.8),
+        0 0 20px rgba(255,0,0,.4);
+    animation:pulse 2s infinite;
+}
+
+.photos{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.photo{
+    width:320px;
+    height:420px;
+    object-fit:cover;
+    border-radius:25px;
+    border:8px solid white;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    transition:transform .3s;
+}
+
+.photo:hover{
+    transform:scale(1.05);
+}
+
+.bottom-text{
+    color:#d6002f;
+    font-size:clamp(2rem,4vw,4rem);
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:20px;
+    text-shadow:0 0 10px rgba(255,255,255,.8);
+}
+
+.falling{
+    position:absolute;
+    top:-50px;
+    pointer-events:none;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    to{
+        transform:translateY(120vh) rotate(360deg);
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.03);
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="falling-container"></div>
+
+<div class="container">
+
+    <div class="main-text">
+        I LOVE YOU<br>
+        ALEJANDRA DOMINGUEZ
+    </div>
+
+    <div class="photos">
+        <img src="photo1.jpg" alt="Photo 1" class="photo">
+        <img src="photo2.jpg" alt="Photo 2" class="photo">
+    </div>
+
+    <div class="bottom-text">
+        Will you go out with me?
+    </div>
+
+</div>
+
+<script>
+const container = document.getElementById("falling-container");
+const emojis = ["❤️","🍓","🌹"];
+
+function createFallingItem() {
+    const item = document.createElement("div");
+
+    item.classList.add("falling");
+    item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (20 + Math.random() * 30) + "px";
+
+    const duration = 5 + Math.random() * 8;
+    item.style.animationDuration = duration + "s";
+
+    container.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, duration * 1000);
+}
+
+for(let i = 0; i < 40; i++){
+    setTimeout(createFallingItem, i * 100);
+}
+
+setInterval(createFallingItem, 250);
+</script>
+
+</body>
+</html>
